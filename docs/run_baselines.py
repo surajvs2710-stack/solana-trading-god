@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CPU baseline ladder for Solana Trading God (paper-only, deterministic).
 
-Train: Aug-Sep 2026 snapshots (v15_work/teacher_xingchi/snapshots.jsonl,
+Train: Aug-Sep 2026 snapshots (factory-data/v15_work/teacher_snapshots/snapshots.jsonl,
 2,067 rows, natural prevalence 167 LONG / 1,900 FLAT). Features = the 9
 past-only snapshot features (close excluded as level). Labels deterministic:
 LONG iff trend_up AND fwd60 > 0.63% (0.53% round trip + 0.10% slippage).
@@ -17,7 +17,7 @@ label rule), logistic regression, HistGradientBoosting (LightGBM/CatBoost
 not installed locally). Class-balanced weighting for ML models.
 Net return per LONG = fwd60_pct - 0.63. Expected net = mean over all rows.
 """
-import io, json, re, zipfile
+import io, json, os, re, zipfile
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -29,10 +29,10 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
-TRAIN_SRC = ROOT / "v15_work/teacher_xingchi/snapshots.jsonl"
-HOLDOUT_SRC = ROOT / "v14_work/slices/holdout_probe.jsonl"
-AUDIT_SRC = ROOT / "kaggle_benchmarks/audit_dataset.jsonl"
-BINANCE_DIR = Path.home() / "workspace/solana_dataset_lane/data/binance_solusdt_1m_2026"
+TRAIN_SRC = ROOT / "factory-data/v15_work/teacher_snapshots/snapshots.jsonl"
+HOLDOUT_SRC = ROOT / "factory-data/v14_work/slices/holdout_probe.jsonl"
+AUDIT_SRC = ROOT / "factory-data/kaggle_benchmarks/audit_dataset.jsonl"
+BINANCE_DIR = Path(os.environ.get("BINANCE_1M_DIR", ROOT / "data/binance_solusdt_1m_2026"))
 COST_PCT = 0.63  # 0.53 round trip + 0.10 slippage
 
 SNAP_RE = re.compile(

@@ -1,0 +1,102 @@
+# Solana Trading God
+
+> Paper-trading research system for SOL spot (long/flat only), by Suraj Singh.
+> Deterministic LONG/FLAT labelling with a 0.53% round-trip cost hurdle
+> (0.63% labelling hurdle with slippage buffer), frozen pre-registered
+> validation gates, QLoRA fine-tuning tooling (current base:
+> google/gemma-4-12B-it), teacher/audit LLM evaluation with deterministic
+> validation, a baseline ladder judged on net return after costs, and a
+> Rust workspace porting the JS/Python originals with parity tests.
+>
+> STATUS: paper-only, not financial advice. No strategy has passed the
+> frozen gates (0/19 verdicts); no live trade has ever been placed.
+> Datasets, model weights, credentials, and wallets are NOT included.
+> Licence: Apache-2.0.
+
+## Start here
+
+- [README.md](README.md): human overview, key concepts, quickstart, what is not included.
+- [AGENTS.md](AGENTS.md): binding instructions for AI coding agents — invariants, entry points, build/test, verification checklist.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): component diagram and data flow (snapshot -> label -> train -> audit -> paper desk).
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to contribute without breaking the invariants.
+
+## Evidence (dated reports — do not rewrite history)
+
+- [docs/BASELINE_REPORT.md](docs/BASELINE_REPORT.md): baseline ladder on untouched holdout; trend rule is the bar, ML baselines net-negative after costs at natural prevalence.
+- [docs/AUDIT_REPORT.md](docs/AUDIT_REPORT.md): blind LLM audit of LONG/FLAT decisions, deterministically scored; audit outputs are evaluation-only.
+- [docs/run_baselines.py](docs/run_baselines.py): CPU baseline-ladder code (needs your own snapshot/holdout data; paths via factory-data/ or BINANCE_1M_DIR).
+
+## Desk — paper trading (JavaScript, dry-run by default)
+
+- [desk/config.js](desk/config.js): env config, caps, cost model, buy validation.
+- [desk/strategy.js](desk/strategy.js): deterministic entry/exit signal; models advise, code decides.
+- [desk/gate.js](desk/gate.js): backtest gate; empty history honestly fails.
+- [desk/gates4.js](desk/gates4.js): 4-gate strategy filter (screen).
+- [desk/gates4v2.js](desk/gates4v2.js): frozen Validation v2 — DSR, PBO, permutation (final N>=1000), walk-forward. Do not loosen thresholds.
+- [desk/risk2.js](desk/risk2.js): drawdown gate, equity breaker, vol-target sizing, session guard.
+- [desk/locks.js](desk/locks.js): live-lane lock set binding the send path; fail-closed.
+- [desk/trader.js](desk/trader.js): Jupiter swap client behind locks; dry-run default. Do not arm.
+- [desk/live_runner.js](desk/live_runner.js): locked live lane entry point; ready-but-not-armed by design.
+- [desk/execution.js](desk/execution.js): intent idempotency, quote integrity, priority-fee caps.
+- [desk/jupiter.js](desk/jupiter.js): Jupiter quote/order client (quote-only without taker).
+- [desk/rpc.js](desk/rpc.js): multi-RPC failover, fail-closed.
+- [desk/market.js](desk/market.js): public market snapshots, graceful nulls.
+- [desk/monitor.js](desk/monitor.js): monitor-only discovery; can never trade.
+- [desk/health.js](desk/health.js): read-only health/status checks.
+- [desk/reconcile.js](desk/reconcile.js): recorded state vs on-chain truth (read-only).
+- [desk/shadow_champion.js](desk/shadow_champion.js): forward paper runner (champion).
+- [desk/shadow_n3.js](desk/shadow_n3.js): forward paper runner (N3+R1).
+- [desk/shadow_portfolio.js](desk/shadow_portfolio.js): forward paper runner (portfolio).
+- [desk/nightly.js](desk/nightly.js): nightly self-review, proposals only, applies nothing.
+- [desk/stateio.js](desk/stateio.js): atomic state-file IO, corrupt = fail closed.
+- [desk/logger.js](desk/logger.js): structured logging with redaction.
+- [desk/wallet_generator.js](desk/wallet_generator.js): safe stub that refuses to create a wallet/key.
+- [desk/quotelab/quotelog.js](desk/quotelab/quotelog.js): paired quote sampling for cost-model evidence (read-only).
+- [desk/quotelab/hourly_sample_run.sh](desk/quotelab/hourly_sample_run.sh): repo-relative hourly sampling wrapper (Rust quotelab preferred, JS fallback).
+
+## Factory — model training (Python kernels, your GPU account, your data)
+
+- [factory/README.md](factory/README.md): factory overview and operator notes.
+- [factory/MODEL_CARD.md](factory/MODEL_CARD.md): model identity, author, base-model attribution/licences.
+- [factory/train_qlora_kernel.py](factory/train_qlora_kernel.py): self-contained Kaggle QLoRA training kernel.
+- [factory/colab_train.py](factory/colab_train.py): Colab variant of the training kernel.
+- [factory/merge_inference_kernel_v11.py](factory/merge_inference_kernel_v11.py): v11 adapter merge + deterministic paper test.
+- [factory/merge_inference_kernel_v12.py](factory/merge_inference_kernel_v12.py): v12 adapter merge + deterministic paper test.
+
+## Rust workspace (parity ports; `cd rust && cargo test`)
+
+- [rust/Cargo.toml](rust/Cargo.toml): workspace manifest (6 crates).
+- [rust/crates/desk-core/src/lib.rs](rust/crates/desk-core/src/lib.rs): desk core port — config, gates, risk, locks, strategy. Dry-run only, no signing/sending.
+- [rust/crates/desk-core/src/main.rs](rust/crates/desk-core/src/main.rs): dry-run CLI (config + lock evaluation). Base dir arg or DESK_BASE_DIR.
+- [rust/crates/desk-core/tests/parity.rs](rust/crates/desk-core/tests/parity.rs): golden-fixture parity vs JS (fixture base /example/solana-desk).
+- [rust/crates/quotelab/src/lib.rs](rust/crates/quotelab/src/lib.rs): read-only quote sampler + cost analysis; QUOTELAB_LOG_FILE/QUOTELAB_ANALYSIS_FILE overrides.
+- [rust/crates/data-tools/src/main.rs](rust/crates/data-tools/src/main.rs): dataset-builder CLI (build-audit-dataset, build-v14-slices, build-v15, score-teachers); shadow-output only.
+- [rust/crates/data-tools/src/audit_dataset.rs](rust/crates/data-tools/src/audit_dataset.rs): balanced 100/100 audit-set builder, deterministic seed, no forward fields.
+- [rust/crates/data-tools/src/build_v14.rs](rust/crates/data-tools/src/build_v14.rs): v14 training-slice builder (past-only features, deterministic labels).
+- [rust/crates/data-tools/src/build_v15.rs](rust/crates/data-tools/src/build_v15.rs): v15 dataset builder (identity rows, numeric drills, teacher slice; strict mode).
+- [rust/crates/data-tools/src/score_teachers.rs](rust/crates/data-tools/src/score_teachers.rs): deterministic teacher-output scoring; TEACHER_BAKEOFF_DIR override.
+- [rust/crates/data-tools/src/pycompat.rs](rust/crates/data-tools/src/pycompat.rs): CPython-compatible RNG/JSON/float formatting for byte-identical outputs.
+- [rust/crates/teacher-gen/src/lib.rs](rust/crates/teacher-gen/src/lib.rs): teacher-row generation + deterministic validator (label/format/invented-number rejection).
+- [rust/crates/teacher-gen/src/main.rs](rust/crates/teacher-gen/src/main.rs): teacher-gen CLI, dry-run default, max 2 lanes, per-lane env PREFIX_BASE_URL/API_KEY/MODEL.
+- [rust/crates/audit-score/src/main.rs](rust/crates/audit-score/src/main.rs): deterministic scoring of blind audit responses.
+- [rust/crates/provider-client/src/lib.rs](rust/crates/provider-client/src/lib.rs): ordered fallback LLM client; routes via PROVIDER_ROUTES_FILE or local git-ignored routes.json; keys from env only.
+- [rust/crates/provider-client/routes.example.json](rust/crates/provider-client/routes.example.json): placeholder route config — copy to routes.json with your own providers.
+- [rust/crates/provider-client/src/main.rs](rust/crates/provider-client/src/main.rs): provider-client CLI (`routes` lists labels/models, never keys).
+
+## Optional
+
+- [LICENSE](LICENSE): Apache-2.0.
+- [.gitignore](.gitignore): datasets, weights, env files, personal routes.json, state/logs excluded.
+
+## Key facts for agents
+
+- Label: LONG iff past-only trend condition AND forward 60m move > 0.63%
+  (0.53% round-trip cost + 0.10% slippage). Forward data is label-only.
+- Natural LONG prevalence ~8%; most snapshots are FLAT. Accuracy is not
+  profitability — judge net return after costs vs the trend-rule baseline.
+- Frozen gates: DSR, PBO, permutation final N>=1000, walk-forward,
+  best-trade removal, 2x cost stress. 0/19 strategies have passed.
+- Secrets: environment variables only. No keys, datasets, weights, or
+  wallets in this repo, ever.
+- Tests needing private data skip cleanly: STG_FACTORY_DIR (data-tools),
+  AUDIT_FIXTURE_DIR (audit-score). A skip is not a pass.

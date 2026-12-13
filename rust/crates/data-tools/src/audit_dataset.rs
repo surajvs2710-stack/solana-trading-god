@@ -21,9 +21,9 @@ const ROUND_TRIP_COST_PCT: f64 = 0.53;
 const SLIPPAGE_BUFFER_PCT: f64 = 0.10;
 
 const DEFAULT_SRC: &str =
-    "~/workspace/solana_trading_factory_8b/v15_work/teacher_xingchi/snapshots.jsonl";
+    "factory-data/v15_work/teacher_snapshots/snapshots.jsonl";
 const LIVE_OUT: &str =
-    "~/workspace/solana_trading_factory_8b/kaggle_benchmarks/audit_dataset.jsonl";
+    "factory-data/kaggle_benchmarks/audit_dataset.jsonl";
 
 fn prompt(snapshot: &str) -> String {
     format!(

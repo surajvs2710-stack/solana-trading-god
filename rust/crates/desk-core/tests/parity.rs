@@ -6,7 +6,7 @@ use std::path::PathBuf;
 fn golden() -> Value {
     serde_json::from_str(include_str!("fixtures/golden.json")).unwrap()
 }
-fn base() -> PathBuf { PathBuf::from("/home/hatch/workspace/solana_bot_live") }
+fn base() -> PathBuf { PathBuf::from(std::env::var("DESK_BASE_DIR").unwrap_or_else(|_| "/example/solana-desk".into())) }
 fn cfg() -> Config { Config::defaults(&base()) }
 fn snap() -> Value { json!({"price_usd":57.67,"chg_1h":3.5,"chg_24h":7.2,"volume_24h":5000000,"mcap":30000000000u64,"day_range_pct":4}) }
 fn close(a: &Value, b: &Value, path: &str) {

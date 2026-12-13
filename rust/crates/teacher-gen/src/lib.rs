@@ -1,6 +1,5 @@
 //! Teacher-generation consolidation (Phase 5): one binary replacing the
-//! per-lane Python copies (generate_teacher_slice{,_inception,_inception_odd},
-//! run_teacher_{cohere,agnes_odd} lanes, ~3,293 LOC). Deterministic label
+//! per-lane Python copies. Deterministic label
 //! validation is identical to validator 1.0.0; teacher explains GIVEN label.
 //! Dry-run by default, shadow-only out-dir, keys file-to-file via env var
 //! NAMES, never printed/argv (curl config chmod 600). Max 2 lanes parallel

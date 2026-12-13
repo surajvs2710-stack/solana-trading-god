@@ -62,7 +62,7 @@ fn main() {
         eprintln!("--snapshots and --out-dir required (shadow only)"); std::process::exit(2);
     }
     if lanes.is_empty() {
-        lanes.push(Lane::parse("inception:even:TEACHER").unwrap());
+        lanes.push(Lane::parse("teacher-a:even:TEACHER").unwrap());
     }
     if lanes.len() > 2 {
         eprintln!("max 2 lanes parallel (2 keys design)"); std::process::exit(2);

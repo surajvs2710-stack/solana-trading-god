@@ -5,7 +5,7 @@
 //
 // TRIPLE LOCK — every cycle re-checks all three, any miss = log why and exit, no trade:
 //   1. DRY_RUN=false AND LIVE=true in .env
-//   2. ARM file present (ARM_LIVE) — only Suraj can authorise creating it. NOT created here.
+//   2. ARM file present (ARM_LIVE) — only the operator can authorise creating it. NOT created here.
 //   3. Funded balance >= MAX_TRADE_SOL + FEE_RESERVE_SOL, verified on-chain at cycle start.
 // Plus: KILL absent, backtest gate green, drawdown breaker not halted, session P&L guard
 // not halted, and a strategy that passed ALL v2 gates — OR a named override:
@@ -40,7 +40,7 @@ async function evaluateLocks({ connection = null, balanceSol = null } = {}) {
   const checks = [];
   const add = (name, pass, detail) => checks.push({ name, pass: !!pass, detail });
   add('env_flags', config.dryRun === false && config.live === true, `DRY_RUN=${config.dryRun}, LIVE=${config.live} (need DRY_RUN=false + LIVE=true)`);
-  add('arm_file', fs.existsSync(config.armFile), fs.existsSync(config.armFile) ? 'ARM_LIVE present' : 'ARM_LIVE absent — only Suraj can authorise creating it');
+  add('arm_file', fs.existsSync(config.armFile), fs.existsSync(config.armFile) ? 'ARM_LIVE present' : 'ARM_LIVE absent — only the operator can authorise creating it');
   add('kill_switch_absent', !killSwitchOn(), killSwitchOn() ? 'KILL file present' : 'no KILL file');
   add('backtest_gate', backtestGatePass(), backtestGatePass() ? 'state/backtest_gate.json pass=true' : 'backtest gate RED — live locked');
   const sel = selectLiveStrategy();

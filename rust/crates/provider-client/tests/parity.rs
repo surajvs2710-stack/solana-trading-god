@@ -3,15 +3,17 @@ use serde_json::json;
 use std::collections::HashMap;
 
 #[test]
-fn locked_fallback_order_preserved() {
-    let r = direct_routes();
-    assert_eq!(r.len(), 21);
-    // Locked perfect fallback head (Suraj 2026-11-27), never reorder.
-    assert_eq!(r[0].label, "experiential-deepseek-v4.1");
-    assert_eq!(r[3].label, "beatapi-deepseek-free");
-    assert_eq!(r[5].label, "gemini-3-flash-preview");
-    assert_eq!(r[6].label, "gemini-3.1-flash-lite-minted");
-    assert_eq!(r[20].label, "perplexity-sonar");
+fn example_routes_parse_in_order() {
+    // Shipped routes are placeholders; order in file = fallback order.
+    let r = parse_routes(include_str!("../routes.example.json"));
+    assert_eq!(r.len(), 2);
+    assert_eq!(r[0].label, "example-provider-a");
+    assert_eq!(r[1].label, "example-provider-b");
+    // Object shape {"routes": [...]} is also accepted.
+    let wrapped = parse_routes(r#"{"routes":[{"label":"x","base":"https://e.example/v1","key_env":"X_KEY","model":"m"}]}"#);
+    assert_eq!(wrapped.len(), 1);
+    assert_eq!(wrapped[0].key_env, "X_KEY");
+    assert!(parse_routes("not json").is_empty());
 }
 
 #[test]
@@ -27,13 +29,15 @@ fn env_loader_setdefault_and_quotes() {
 }
 
 #[test]
-fn resolve_skips_missing_keys_and_appends_harness() {
+fn resolve_skips_missing_keys_and_appends_gateway() {
     let mut env = HashMap::new();
-    env.insert("HERMES_CUSTOM_BEATAPI_API_KEY".to_string(), "x".to_string());
+    env.insert("EXAMPLE_PROVIDER_A_API_KEY".to_string(), "x".to_string());
+    env.insert("MODEL_ROUTE_MODELS".to_string(), "gateway-model-1,gateway-model-2".to_string());
     let routes = resolve_routes(&env);
-    assert_eq!(routes.len(), 1 + 4);
-    assert_eq!(routes[0].label, "direct:beatapi-deepseek-free");
-    assert_eq!(routes[1].label, "harness:agnes/agnes-3.0-flash");
+    assert_eq!(routes.len(), 1 + 2);
+    assert_eq!(routes[0].label, "direct:example-provider-a");
+    assert_eq!(routes[1].label, "harness:gateway-model-1");
+    assert_eq!(routes[2].label, "harness:gateway-model-2");
 }
 
 #[test]

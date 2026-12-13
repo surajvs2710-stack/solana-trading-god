@@ -1,12 +1,12 @@
-# Solana Trading God — self-audit report (no Kaggle credits)
+# Solana Trading God — self-audit report
 Author: Suraj Singh. Run 2026-12-14 ~00:09-00:35 IST. Paper-only, 0 live orders.
 Audit outputs are evaluation only — never enter training sets.
 
-Dataset: kaggle_benchmarks/audit_dataset.jsonl, 200 rows (100 LONG / 100 FLAT,
+Dataset: audit_dataset.jsonl (not shipped), 200 rows (100 LONG / 100 FLAT,
 Aug-Sep 2026, deterministic labels, Oct-Nov holdout untouched, no forward
-fields). Prompt per BENCHMARK_SPEC.md §4 verbatim; label NOT given; hurdle
+fields). Fixed audit prompt; label NOT given; hurdle
 0.63% = 0.53% round-trip + 0.10% slippage stated. Temperature 0.3,
-max_tokens 2500. Scorer: kaggle_benchmarks/score_audit.py (deterministic).
+max_tokens 2500. Scorer: deterministic code (rust/crates/audit-score).
 
 ## Coverage
 - Inception mercury-2: 197/200 answered (3 connection errors after 3 rounds).

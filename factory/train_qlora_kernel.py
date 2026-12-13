@@ -18,7 +18,7 @@ print("KERNEL_START solana-8b-train-extensive v11 pending-jsonl14500+replay", fl
 print("GPU check:", flush=True)
 import shutil
 if not shutil.which("nvidia-smi"):
-    # v11 gggodmm v1 (2026-12-11): Kaggle ran CPU despite enableGpu/T4
+    # Note: Kaggle once ran CPU despite enableGpu/T4
     # (account GPU gate); bare nvidia-smi crashed with FileNotFoundError.
     print("NO_GPU_ABORT nvidia-smi missing - GPU not allocated, not training on CPU", flush=True)
     sys.exit(2)
@@ -40,9 +40,9 @@ if SMOKE:
     print("SMOKE_DONE install+config+tokenizer verified", flush=True)
     sys.exit(0)
 
-# ---- dataset intake: license-checked HF sets from Suraj manifest (142 sources) ----
+# ---- dataset intake: license-checked HF sets from the dataset manifest ----
 from datasets import load_dataset, concatenate_datasets
-# v10 (2026-12-11, Suraj: search and wire more training): KEDevO dropped
+# v10: one source dropped after licence review
 # (skipped in v9, BuilderConfig 'default' not found). Added 8 licence-clear
 # sets found 2026-12-11: realtime-research CC-BY, oak-security CC-BY,
 # Setova Apache-2.0, Finance-Instruct-500k Apache-2.0 declared,

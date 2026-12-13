@@ -1,4 +1,4 @@
-//! Port of `solana_trading_factory_8b/v14_work/build_v14_slices.py`.
+//! Port of the original Python v14 slice builder.
 //!
 //! Solana Trading God v14 latest-data slices (data only, paper-only).
 //! Train: Aug-Sep 2026 only. Oct-Nov opened ONLY for holdout_probe (scoring).
@@ -940,7 +940,7 @@ fn normalize_path(p: &Path) -> PathBuf {
 }
 
 pub fn run(args: &[String]) -> Result<i32, String> {
-    let mut root = PathBuf::from("/home/hatch/workspace");
+    let mut root = PathBuf::from(std::env::var("STG_WORKSPACE_ROOT").unwrap_or_else(|_| ".".into()));
     let mut out_dir: Option<PathBuf> = None;
     let mut stats_out: Option<PathBuf> = None;
     let mut i = 0;
@@ -971,7 +971,7 @@ pub fn run(args: &[String]) -> Result<i32, String> {
     // Shadow-only: refuse the live slices directory (or anything inside it).
     let live = normalize_path(
         &root
-            .join("solana_trading_factory_8b")
+            .join("factory-data")
             .join("v14_work")
             .join("slices"),
     );
@@ -1375,7 +1375,7 @@ pub fn run(args: &[String]) -> Result<i32, String> {
 
     // ---------- selection / rendering ----------
     let mut prior: HashSet<String> = HashSet::new();
-    let v13_path = root.join("solana_trading_factory_8b/v13_work/upload/v13_pending.jsonl");
+    let v13_path = root.join("factory-data/v13_work/upload/v13_pending.jsonl");
     let v13 = std::fs::read_to_string(&v13_path)
         .map_err(|e| format!("read {}: {e}", v13_path.display()))?;
     for line in v13.lines() {

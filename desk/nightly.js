@@ -1,7 +1,7 @@
 'use strict';
 // Nightly self-review — PROPOSALS ONLY. Mirrors paper harness nightly.py invariant:
 // it writes one review file, applies NOTHING, and never rewrites live code/prompts.
-// A human (Suraj) must approve any change before it is applied by hand.
+// A human operator must approve any change before it is applied by hand.
 const fs = require('fs'); const path = require('path'); const { config, backtestGatePass } = require('./config');
 function nightly() {
   const date = new Date().toISOString().slice(0, 10);

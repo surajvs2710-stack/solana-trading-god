@@ -1,4 +1,4 @@
-//! Rust port of solana_bot_live/quotelab/quotelog.js (251 LOC, Phase 15).
+//! Rust port of desk/quotelab/quotelog.js (251 LOC, Phase 15).
 //! READ-ONLY forever: only GET Jupiter quote / quote-only order (no taker)
 //! and Binance Vision klines. No wallet, no keys, no POST, no signing.
 //! Parity rule: output must match JS on fixtures before replacing hourly run.
@@ -21,13 +21,12 @@ pub const BINANCE: &str = "https://data-api.binance.vision";
 
 pub fn default_log_file() -> PathBuf {
     if let Ok(p) = std::env::var("QUOTELAB_LOG_FILE") { return PathBuf::from(p); }
-    home().join("workspace/solana_bot_live/quotelab/logs/quote_samples.jsonl")
+    PathBuf::from("desk/quotelab/logs/quote_samples.jsonl")
 }
 pub fn default_analysis_file() -> PathBuf {
     if let Ok(p) = std::env::var("QUOTELAB_ANALYSIS_FILE") { return PathBuf::from(p); }
-    home().join("workspace/solana_bot_live/quotelab/logs/quote_analysis.json")
+    PathBuf::from("desk/quotelab/logs/quote_analysis.json")
 }
-fn home() -> PathBuf { PathBuf::from(std::env::var("HOME").unwrap_or_else(|_| ".".into())) }
 
 /// JS Number.prototype.toFixed then unary + : round half up (ties to larger n)
 /// on the exact binary value, as closely as f64 scaling allows.

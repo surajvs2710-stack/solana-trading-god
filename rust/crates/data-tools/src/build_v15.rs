@@ -18,7 +18,7 @@ use regex::Regex;
 use serde_json::{Map, Value};
 use std::collections::HashSet;
 
-const DEFAULT_ROOT: &str = "~/workspace/solana_trading_factory_8b";
+const DEFAULT_ROOT: &str = "factory-data";
 const TEACHER_TARGET: usize = 2000;
 const DRILLS: usize = 500;
 const CANON: &str = "I am Solana Trading God, an AI agent created and trained by Suraj Singh for \

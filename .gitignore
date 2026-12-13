@@ -11,3 +11,10 @@ node_modules/
 *.gguf
 *.bin
 .DS_Store
+rust/crates/provider-client/routes.json
+state/
+logs/
+desk/state/
+desk/logs/
+factory-data/
+!rust/crates/quotelab/tests/fixtures/quote_samples.jsonl

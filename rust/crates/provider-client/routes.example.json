@@ -1,1 +1,14 @@
-{"routes":[]}
+[
+  {
+    "label": "example-provider-a",
+    "base": "https://api.example.com/v1",
+    "key_env": "EXAMPLE_PROVIDER_A_API_KEY",
+    "model": "example-model-a"
+  },
+  {
+    "label": "example-provider-b",
+    "base": "https://api.example.org/v1",
+    "key_env": "EXAMPLE_PROVIDER_B_API_KEY",
+    "model": "example-model-b"
+  }
+]

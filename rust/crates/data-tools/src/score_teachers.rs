@@ -1158,8 +1158,8 @@ fn self_test() -> Result<i32, String> {
 // ---------- CLI ----------
 
 fn live_bakeoff_dir() -> String {
-    let home = std::env::var("HOME").unwrap_or_default();
-    format!("{home}/workspace/solana_trading_factory_8b/v15_work/teacher_bakeoff")
+    std::env::var("TEACHER_BAKEOFF_DIR")
+        .unwrap_or_else(|_| "factory-data/v15_work/teacher_bakeoff".into())
 }
 
 /// Canonicalize as far as possible (existing prefix), else absolutize
@@ -1200,7 +1200,7 @@ pub fn run(args: &[String]) -> Result<i32, String> {
     let live_dir = live_bakeoff_dir();
     let mut dir = live_dir.clone();
     let mut snapshots = format!(
-        "{}/teacher_xingchi/snapshots.jsonl",
+        "{}/teacher_snapshots/snapshots.jsonl",
         Path::new(&live_dir)
             .parent()
             .map(|p| p.to_string_lossy().into_owned())

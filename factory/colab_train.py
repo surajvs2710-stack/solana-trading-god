@@ -33,7 +33,7 @@ if SMOKE:
     print("SMOKE_DONE install+config+tokenizer verified", flush=True)
     sys.exit(0)
 
-# ---- dataset intake: license-checked HF sets from Suraj manifest (142 sources) ----
+# ---- dataset intake: license-checked HF sets from the dataset manifest ----
 from datasets import load_dataset, concatenate_datasets
 HF_SETS = ['solanaclawd/solana-clawd-instruct','Slinky21/Pumpfun_Memecoin_Corpus','Nyamanteikq/solana-memecoin-risk-snapshot']
 def to_text(row):

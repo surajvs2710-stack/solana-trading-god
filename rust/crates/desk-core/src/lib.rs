@@ -1,4 +1,4 @@
-//! Rust port of solana_bot_live core JS (716 LOC): config, execution, risk2,
+//! Rust port of the desk/ core JS (716 LOC): config, execution, risk2,
 //! jupiter, locks, strategy, rpc, gate, stateio, logger. Phase 4, dry-run only.
 //! NO signing, NO sending, NO live swap: network/send paths are request builders
 //! or refusals. Frozen gates/costs/ledger semantics preserved exactly; parity
@@ -828,7 +828,7 @@ pub fn assert_live_allowed(cfg: &Config, env: &HashMap<String, String>, balance_
     if cfg.kill_switch_on() { return Err("KILL switch present — trading halted".into()); }
     if cfg.dry_run { return Err("DRY_RUN=true — refusing to send".into()); }
     if !cfg.live { return Err("LIVE is not true — refusing to send".into()); }
-    if !cfg.arm_file.exists() { return Err("ARM_LIVE file absent — live locked (only Suraj can authorise creating it)".into()); }
+    if !cfg.arm_file.exists() { return Err("ARM_LIVE file absent — live locked (only the operator can authorise creating it)".into()); }
     if !cfg.backtest_gate_pass() { return Err("Backtest gate has NOT passed (state/backtest_gate.json) — live locked, stay dry-run".into()); }
     let sel = select_live_strategy(cfg);
     if sel.get("strategyId").map(|v| v.is_null()).unwrap_or(true) {

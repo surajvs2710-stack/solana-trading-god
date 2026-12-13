@@ -42,12 +42,16 @@ fn sha256_and_py_json() {
 
 #[test]
 fn audit_and_v15_byte_identical_to_live() {
-    let home = std::env::var("HOME").unwrap();
-    let factory = format!("{home}/workspace/solana_trading_factory_8b");
+    // Byte-parity against the author's private factory data (not shipped).
+    // Set STG_FACTORY_DIR to that data root to run; skips when unset.
+    let Ok(factory) = std::env::var("STG_FACTORY_DIR") else {
+        eprintln!("skip: STG_FACTORY_DIR not set (private factory data not shipped)");
+        return;
+    };
     let d = tmpdir("audit-v15");
     let audit_out = d.join("audit_shadow.jsonl");
     let out = Command::new(env!("CARGO_BIN_EXE_data-tools"))
-        .args(["build-audit-dataset", "--out", audit_out.to_str().unwrap()])
+        .args(["build-audit-dataset", "--src", &format!("{factory}/v15_work/teacher_snapshots/snapshots.jsonl"), "--out", audit_out.to_str().unwrap()])
         .output()
         .unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
@@ -58,7 +62,7 @@ fn audit_and_v15_byte_identical_to_live() {
 
     let v15_out = d.join("v15_shadow.jsonl");
     let out = Command::new(env!("CARGO_BIN_EXE_data-tools"))
-        .args(["build-v15", "--out", v15_out.to_str().unwrap()])
+        .args(["build-v15", "--root", &factory, "--out", v15_out.to_str().unwrap()])
         .output()
         .unwrap();
     assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));

@@ -15,7 +15,7 @@ const { publicKeyString } = require('./reconcile');
 
 function readJson(file, fallback) { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { return fallback; } }
 
-/** Which strategy may the live lane trade? A v2-gate survivor, or Suraj's named override.
+/** Which strategy may the live lane trade? A v2-gate survivor, or an operator-named override.
     (Moved verbatim from live_runner.js in Phase 19; live_runner re-exports it.) */
 function selectLiveStrategy(cfg = config) {
   const rg2 = readJson(path.join(cfg.stateDir, 'research_gate_v2.json'), {});
@@ -41,7 +41,7 @@ async function assertLiveAllowed({ connection = null, publicKey = null, balanceS
   if (killSwitchOn()) throw new Error('KILL switch present — trading halted');
   if (config.dryRun) throw new Error('DRY_RUN=true — refusing to send');
   if (!config.live) throw new Error('LIVE is not true — refusing to send');
-  if (!fs.existsSync(config.armFile)) throw new Error('ARM_LIVE file absent — live locked (only Suraj can authorise creating it)');
+  if (!fs.existsSync(config.armFile)) throw new Error('ARM_LIVE file absent — live locked (only the operator can authorise creating it)');
   if (!backtestGatePass()) throw new Error('Backtest gate has NOT passed (state/backtest_gate.json) — live locked, stay dry-run');
   const sel = selectLiveStrategy();
   if (!sel.strategyId) throw new Error(`v2 strategy gate: ${sel.blockedReason || 'no strategy selected'} — refusing to send`);

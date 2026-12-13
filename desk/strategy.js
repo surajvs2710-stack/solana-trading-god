@@ -1,6 +1,6 @@
 'use strict';
 // Port of the paper harness reference-momentum-v1 + JEV proxy gating
-// (~/workspace/your_files/jev_research/paper_trading/{strategy,jev_client,risk}.py).
+// (original Python paper-trading harness).
 // Deterministic, no model calls. Missing/failed scores = HOLD, always. Models advise, code decides.
 const sigmoid = x => { try { return 1 / (1 + Math.exp(-x)); } catch (_) { return x < 0 ? 0 : 1; } };
 

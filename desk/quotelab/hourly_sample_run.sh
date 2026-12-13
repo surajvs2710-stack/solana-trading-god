@@ -1,38 +1,26 @@
 #!/bin/bash
-# Hourly Solana sampling run — read-only measurement accrual (Suraj order 2026-12-03).
-# 1) quotelab: 5-min batch, ~30s interval -> ~10 paired cycles
-# 2) exec_lab: one probe cycle (4 probes) + markout backfill
-# 3) refresh quote analysis + record cumulative counts and SOL price/vol context
-# Never touches .env, research/trials.jsonl, or any frozen item.
+# Hourly quotelab sampling run — read-only measurement accrual.
+# ~10 paired quote cycles (5 min, 30s interval), then refresh analysis.
+# Never places orders; never touches .env or any frozen gate/cost item.
+# Paths are repo-relative; override with QUOTELAB_LOG_DIR / QUOTELAB_BIN.
 set -u
-TS=$(TZ=Asia/Kolkata date +%Y%m%d_%H%M)
-LOG=~/workspace/solana_bot_live/quotelab/logs/sample_run_${TS}.log
+cd "$(dirname "$0")"
+TS=$(date -u +%Y%m%d_%H%M)
+LOG_DIR="${QUOTELAB_LOG_DIR:-logs}"
+mkdir -p "$LOG_DIR"
+LOG="$LOG_DIR/sample_run_${TS}.log"
+RUST_BIN="${QUOTELAB_BIN:-../../rust/target/release/quotelab}"
 {
-echo "== hourly sampling run ${TS} IST / $(date -u +%FT%TZ) =="
-cd ~/workspace/solana_bot_live/quotelab
-# Rust go-live 2026-12-14 (Suraj order): quotelab crate, parity+shadow verified.
-# Rollback: QUOTELAB_ENGINE=js bash hourly_sample_run.sh  (JS quotelog.js kept intact)
-if [ "${QUOTELAB_ENGINE:-rust}" = "js" ] || [ ! -x ~/workspace/rust/target/release/quotelab ]; then
+echo "== hourly sampling run ${TS} UTC =="
+# Rust quotelab crate preferred; QUOTELAB_ENGINE=js forces the JS original.
+if [ "${QUOTELAB_ENGINE:-rust}" = "js" ] || [ ! -x "$RUST_BIN" ]; then
   node quotelog.js sample --minutes 5 --interval 30
-else
-  ~/workspace/rust/target/release/quotelab sample --minutes 5 --interval 30
-fi
-echo "quotelab exit=$?"
-echo "--- exec_lab (research_v25/exec_lab) ---"
-cd ~/workspace/solana_bot_live/research_v25/exec_lab
-node probe.js cycle --probes 4
-echo "cycle exit=$?"
-node probe.js markouts
-echo "markouts exit=$?"
-echo "--- cumulative ---"
-cd ~/workspace/solana_bot_live/quotelab
-if [ "${QUOTELAB_ENGINE:-rust}" = "js" ] || [ ! -x ~/workspace/rust/target/release/quotelab ]; then
   node quotelog.js analyse
 else
-  ~/workspace/rust/target/release/quotelab analyse
+  "$RUST_BIN" sample --minutes 5 --interval 30
+  "$RUST_BIN" analyse
 fi
-python3 -c "import json; d=json.load(open('logs/quote_analysis.json')); print('cumulative: quotelab', d['cycles'], 'cycles,', d['totalErrors'], 'errors total; window', d['window']['first'], '->', d['window']['last'])"
-echo "exec-lab probes.jsonl lines: $(wc -l < ~/workspace/solana_bot_live/research_v25/exec_lab/logs/probes.jsonl)"
+echo "quotelab exit=$?"
 echo "--- SOL context (Binance Vision 24h, public read-only) ---"
 curl -s -m 20 "https://data-api.binance.vision/api/v3/ticker/24hr?symbol=SOLUSDT"
 echo

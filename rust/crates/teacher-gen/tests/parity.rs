@@ -9,7 +9,7 @@ fn fixture_dir() -> PathBuf {
 
 #[test]
 fn prompt_template_hash_matches_python() {
-    // Python generate_teacher_slice_inception.prompt_for("<SNAP>","FLAT")
+    // Python teacher prompt_for("<SNAP>","FLAT")
     assert_eq!(sha256_text(&prompt_for("<SNAP>", "FLAT")),
         "cd216740f10206b3b4df34ae9d2213d5e00c83738d8fa1eca3333cc1984107bb");
 }

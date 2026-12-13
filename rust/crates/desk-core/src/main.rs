@@ -6,7 +6,7 @@ use std::path::PathBuf;
 
 fn main() {
     let base = std::env::args().nth(1).map(PathBuf::from)
-        .unwrap_or_else(|| PathBuf::from(std::env::var("HOME").unwrap_or_default()).join("workspace/solana_bot_live"));
+        .unwrap_or_else(|| PathBuf::from(std::env::var("DESK_BASE_DIR").unwrap_or_else(|_| "desk".into())));
     let env: HashMap<String, String> = std::env::vars().collect();
     match Config::from_env(&env, &base) {
         Ok(cfg) => {
