@@ -1,0 +1,128 @@
+[
+ {
+  "label": "experiential-deepseek-v4.1",
+  "base": "https://api.experientiallabs.ai/v1",
+  "key_env": "HERMES_CUSTOM_EXPERIENTIAL_API_KEY",
+  "model": "deepseek-v4.1-flash"
+ },
+ {
+  "label": "runcrate-deepseek-v4.1",
+  "base": "https://api.runcrate.ai/v1",
+  "key_env": "HERMES_CUSTOM_RUNCRATE_API_KEY",
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+ },
+ {
+  "label": "freepi-deepseek-v4.1",
+  "base": "https://api.freepi.ai/v1",
+  "key_env": "HERMES_CUSTOM_FREEP_API_KEY",
+  "model": "deepseek/deepseek-v4.1-flash"
+ },
+ {
+  "label": "beatapi-deepseek-free",
+  "base": "https://api.beatapi.io/v1",
+  "key_env": "HERMES_CUSTOM_BEATAPI_API_KEY",
+  "model": "deepseek-v4.1-flash-free"
+ },
+ {
+  "label": "coarena-gpt-6-luna",
+  "base": "https://coarena.ai/api/v1",
+  "key_env": "HERMES_CUSTOM_COARENA_API_KEY",
+  "model": "gpt-6-luna"
+ },
+ {
+  "label": "gemini-3-flash-preview",
+  "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "key_env": "GOOGLE_GEMINI_API_KEY",
+  "model": "gemini-3-flash-preview"
+ },
+ {
+  "label": "gemini-3.1-flash-lite-minted",
+  "base": "https://generativelanguage.googleapis.com/v1beta/openai",
+  "key_env": "HERMES_CUSTOM_GOOGLE_MINTED_API_KEY",
+  "model": "gemini-3.1-flash-lite"
+ },
+ {
+  "label": "cohere-command-a-plus",
+  "base": "https://api.cohere.com/compatibility/v1",
+  "key_env": "HERMES_CUSTOM_COHERE_API_KEY",
+  "model": "command-a-plus-05-2026"
+ },
+ {
+  "label": "inception-mercury-3",
+  "base": "https://api.inceptionlabs.ai/v1",
+  "key_env": "HERMES_CUSTOM_INCEPTIONLABS_API_KEY",
+  "model": "mercury-3"
+ },
+ {
+  "label": "agnes-3.0-flash",
+  "base": "https://apihub.agnes-ai.com/v1",
+  "key_env": "HERMES_CUSTOM_AGNES_API_KEY",
+  "model": "agnes-3.0-flash"
+ },
+ {
+  "label": "cohere-command-a",
+  "base": "https://api.cohere.com/compatibility/v1",
+  "key_env": "HERMES_CUSTOM_COHERE_API_KEY",
+  "model": "command-a-03-2025"
+ },
+ {
+  "label": "wusrouter-mimo-free",
+  "base": "https://wusrouter.com/v1",
+  "key_env": "HERMES_CUSTOM_WUSROUTER_API_KEY",
+  "model": "mimo-v2.5:free"
+ },
+ {
+  "label": "amd-deepseek-v4-flash",
+  "base": "https://api.tokenlab.amd.com/v1",
+  "key_env": "HERMES_CUSTOM_AMD_TOKENLAB_API_KEY",
+  "model": "DeepSeek-V4-Flash"
+ },
+ {
+  "label": "openrouter-nemotron-free",
+  "base": "https://openrouter.ai/api/v1",
+  "key_env": "HERMES_CUSTOM_OPENROUTER_API_KEY",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ },
+ {
+  "label": "groq-gpt-oss-120b",
+  "base": "https://api.groq.com/openai/v1",
+  "key_env": "HERMES_CUSTOM_GROQ_API_KEY",
+  "model": "openai/gpt-oss-120b"
+ },
+ {
+  "label": "together-llama-free",
+  "base": "https://api.together.xyz/v1",
+  "key_env": "HERMES_CUSTOM_TOGETHER_API_KEY",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo-Free"
+ },
+ {
+  "label": "mistral-small",
+  "base": "https://api.mistral.ai/v1",
+  "key_env": "HERMES_CUSTOM_MISTRAL_API_KEY",
+  "model": "mistral-small-latest"
+ },
+ {
+  "label": "sambanova-llama-3.3",
+  "base": "https://api.sambanova.ai/v1",
+  "key_env": "HERMES_CUSTOM_SAMBANOVA_API_KEY",
+  "model": "Meta-Llama-3.3-70B-Instruct"
+ },
+ {
+  "label": "huggingface-llama-3.3",
+  "base": "https://router.huggingface.co/v1",
+  "key_env": "HERMES_CUSTOM_HF_API_KEY",
+  "model": "meta-llama/Llama-3.3-70B-Instruct"
+ },
+ {
+  "label": "xai-grok-fast",
+  "base": "https://api.x.ai/v1",
+  "key_env": "HERMES_CUSTOM_XAI_API_KEY",
+  "model": "grok-4-1-fast-non-reasoning"
+ },
+ {
+  "label": "perplexity-sonar",
+  "base": "https://api.perplexity.ai",
+  "key_env": "HERMES_CUSTOM_PERPLEXITY_API_KEY",
+  "model": "sonar"
+ }
+]

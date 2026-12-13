@@ -1,0 +1,3 @@
+[workspace]
+resolver = "2"
+members = ["crates/audit-score", "crates/quotelab", "crates/provider-client", "crates/data-tools", "crates/desk-core", "crates/teacher-gen"]

@@ -1,0 +1,104 @@
+{
+  "generatedAt": "2026-12-13T20:11:26.399Z",
+  "cycles": 3,
+  "totalErrors": 2,
+  "window": {
+    "first": "2026-12-14T00:00:00.000Z",
+    "last": "2026-12-14T00:02:00.000Z"
+  },
+  "roundTripCostBps": {
+    "n": 2,
+    "min": 0,
+    "median": 12.3,
+    "mean": 6.15,
+    "p90": 12.3,
+    "max": 12.3
+  },
+  "roundTripCostPct": {
+    "n": 2,
+    "min": 0,
+    "median": 0.12,
+    "mean": 0.06,
+    "p90": 0.12,
+    "max": 0.12
+  },
+  "priceImpactAbsPct": {
+    "n": 5,
+    "min": 0.1,
+    "median": 0.1,
+    "mean": 0.1,
+    "p90": 0.1,
+    "max": 0.1
+  },
+  "slippageVsMidBps": {
+    "v1Sell": {
+      "n": 2,
+      "min": 1.72,
+      "median": 8.6,
+      "mean": 5.16,
+      "p90": 8.6,
+      "max": 8.6
+    },
+    "v1Buy": {
+      "n": 2,
+      "min": 1.72,
+      "median": 8.61,
+      "mean": 5.17,
+      "p90": 8.61,
+      "max": 8.61
+    },
+    "v2Sell": {
+      "n": 1,
+      "min": 3.45,
+      "median": 3.45,
+      "mean": 3.45,
+      "p90": 3.45,
+      "max": 3.45
+    }
+  },
+  "impliedSolUsd": {
+    "v1Sell": {
+      "n": 2,
+      "min": 57.99,
+      "median": 58.05,
+      "mean": 58.02,
+      "p90": 58.05,
+      "max": 58.05
+    },
+    "v2Sell": {
+      "n": 1,
+      "min": 57.98,
+      "median": 57.98,
+      "mean": 57.98,
+      "p90": 57.98,
+      "max": 57.98
+    },
+    "binanceMid": {
+      "n": 2,
+      "min": 58,
+      "median": 58.1,
+      "mean": 58.05,
+      "p90": 58.1,
+      "max": 58.1
+    }
+  },
+  "routes": [
+    {
+      "route": "Raydium",
+      "n": 3
+    },
+    {
+      "route": "Orca",
+      "n": 1
+    },
+    {
+      "route": "Raydium -> Orca",
+      "n": 1
+    }
+  ],
+  "deskAssumption": {
+    "conservativeRtPct": 0.53,
+    "legacyStressRtPct": 5.2
+  },
+  "verdict": "Desk conservative 0.53% OVER-estimates the quoted round-trip: measured median RT 12.3 bps (0.12300000000000001%)."
+}

@@ -1,0 +1,434 @@
+{
+  "config_defaults": {
+    "network": "devnet",
+    "rpcUrl": "https://api.devnet.solana.com",
+    "dryRun": true,
+    "live": false,
+    "jupiterBase": "https://lite-api.jup.ag",
+    "dexScreenerBase": "https://api.dexscreener.com",
+    "coinGeckoBase": "https://api.coingecko.com/api/v3",
+    "totalCapitalSol": 0.076,
+    "maxTradeSol": 0.05,
+    "maxOpenPositions": 1,
+    "maxDailyLossSol": 0.015,
+    "maxTotalLossSol": 0.0228,
+    "feeReserveSol": 0.01,
+    "minLiquidityUsd": 50000,
+    "slippageBps": 50,
+    "maxPriceImpactPct": 2,
+    "estTxFeeSol": 0.001,
+    "entryH1Pct": 3,
+    "takeProfitPct": 6,
+    "stopLossPct": 3,
+    "maxHoldCycles": 240,
+    "jevPCutoff": 0.55,
+    "checkIntervalMs": 60000,
+    "killFile": "/home/hatch/workspace/solana_bot_live/KILL",
+    "useJupiterV2": true,
+    "jupiterV1Fallback": true,
+    "jupiterV2Base": "https://api.jup.ag/swap/v2",
+    "quoteMaxAgeMs": 5000,
+    "maxQuoteDivergencePct": 1,
+    "maxPriorityFeeLamports": 10000,
+    "confirmTimeoutMs": 60000,
+    "confirmPollMs": 2000,
+    "rpcUrls": [],
+    "intentFile": "/home/hatch/workspace/solana_bot_live/state/intents.json",
+    "breakerFile": "/home/hatch/workspace/solana_bot_live/state/equity_breaker.json",
+    "sessionFile": "/home/hatch/workspace/solana_bot_live/state/session_guard.json",
+    "fundingWatchFile": "/home/hatch/workspace/solana_bot_live/state/funding_watch.json",
+    "ddWarnPct": 15,
+    "ddHaltPct": 30,
+    "strategyMaxDdPct": 30,
+    "volTargetEnabled": false,
+    "volTargetPct": 20,
+    "sessionMaxConsecLosses": 3,
+    "sessionDailyLossPct": 20,
+    "snapshotMaxAgeMs": 120000,
+    "minGateTrades": 10,
+    "armFile": "/home/hatch/workspace/solana_bot_live/ARM_LIVE",
+    "overrideAckFile": "/home/hatch/workspace/solana_bot_live/OVERRIDE_ACK",
+    "overrideStrategy": "",
+    "stateDir": "/home/hatch/workspace/solana_bot_live/state",
+    "logFile": "/home/hatch/workspace/solana_bot_live/logs/trades.jsonl",
+    "paperLogFile": "/home/hatch/workspace/solana_bot_live/logs/paper_trades.jsonl",
+    "gateFile": "/home/hatch/workspace/solana_bot_live/state/backtest_gate.json"
+  },
+  "roundTrip": [
+    "Infinity",
+    5,
+    21,
+    1.2
+  ],
+  "edge": [
+    {
+      "ok": true,
+      "costPct": 5,
+      "edgePct": 6
+    },
+    {
+      "ok": false,
+      "costPct": 201,
+      "edgePct": 6
+    },
+    {
+      "ok": false,
+      "costPct": 10,
+      "edgePct": 6
+    }
+  ],
+  "validateBuy": [
+    {
+      "ok": true
+    },
+    {
+      "ok": false,
+      "reason": "amount_not_positive"
+    },
+    {
+      "ok": false,
+      "reason": "exceeds_MAX_TRADE_SOL"
+    },
+    {
+      "ok": false,
+      "reason": "exceeds_MAX_OPEN_POSITIONS"
+    },
+    {
+      "ok": false,
+      "reason": "exceeds_MAX_DAILY_LOSS_SOL"
+    },
+    {
+      "ok": false,
+      "reason": "MAX_TOTAL_LOSS_hit_stop_entirely"
+    },
+    {
+      "ok": false,
+      "reason": "below_MIN_LIQUIDITY_USD"
+    },
+    {
+      "ok": false,
+      "reason": "insufficient_balance_with_fee_reserve"
+    },
+    {
+      "ok": false,
+      "reason": "fee_plus_slippage_exceeds_edge",
+      "costPct": 201,
+      "edgePct": 6
+    }
+  ],
+  "gate_empty": {
+    "sharpe": 0,
+    "max_drawdown": 0,
+    "hit_rate": 0,
+    "t_stat": 0,
+    "n_trades": 0,
+    "checks": {
+      "sharpe": false,
+      "max_drawdown": true,
+      "hit_rate": false,
+      "t_stat": false,
+      "has_trades": false
+    },
+    "pass": false,
+    "note": "No live trade is allowed unless pass===true. Empty/no history = RED by design."
+  },
+  "gate_sample": {
+    "sharpe": 12.330631592750237,
+    "max_drawdown": 0.009433962264150943,
+    "hit_rate": 0.75,
+    "t_stat": 2.4563206084696008,
+    "n_trades": 20,
+    "checks": {
+      "sharpe": true,
+      "max_drawdown": true,
+      "hit_rate": true,
+      "t_stat": true,
+      "has_trades": true
+    },
+    "pass": true,
+    "note": "No live trade is allowed unless pass===true. Empty/no history = RED by design."
+  },
+  "gate_const": {
+    "sharpe": 0,
+    "max_drawdown": 0,
+    "hit_rate": 0.75,
+    "t_stat": 0,
+    "n_trades": 20,
+    "checks": {
+      "sharpe": false,
+      "max_drawdown": true,
+      "hit_rate": true,
+      "t_stat": false,
+      "has_trades": true
+    },
+    "pass": false,
+    "note": "No live trade is allowed unless pass===true. Empty/no history = RED by design."
+  },
+  "maxDD": 0.009433962264150943,
+  "sharpe": 10.468888820505004,
+  "tstat": 1.3189560153447881,
+  "sigmoid": [
+    0.000045397868702434395,
+    0.2689414213699951,
+    0.5,
+    0.7310585786300049,
+    0.9999546021312976
+  ],
+  "entry": [
+    {
+      "ok": true,
+      "reason": "momentum_breakout"
+    },
+    {
+      "ok": false,
+      "reason": "weak_momentum"
+    },
+    {
+      "ok": false,
+      "reason": "no_price"
+    }
+  ],
+  "exit": [
+    "take_profit",
+    "stop_loss",
+    "time_stop",
+    null
+  ],
+  "scores": {
+    "regime": 0.5488078602919261,
+    "direction": 0.9852259683067269,
+    "buying_pressure": 0.06564742033274366,
+    "setup_quality": 0.5784269715100917,
+    "risk_state": 0.8807970779778824
+  },
+  "scores_missing": {
+    "regime": null,
+    "direction": null,
+    "buying_pressure": null,
+    "setup_quality": null,
+    "risk_state": null
+  },
+  "jev": [
+    {
+      "fire": false,
+      "pCombined": null,
+      "failed": "regime"
+    },
+    {
+      "fire": false,
+      "pCombined": null,
+      "failed": "risk_state"
+    }
+  ],
+  "decide": [
+    {
+      "action": "hold",
+      "reason": "jev_gate:regime",
+      "scores": {
+        "regime": 0.5488078602919261,
+        "direction": 0.9852259683067269,
+        "buying_pressure": 0.06564742033274366,
+        "setup_quality": 0.5784269715100917,
+        "risk_state": 0.8807970779778824
+      }
+    },
+    {
+      "action": "hold",
+      "reason": "weak_momentum"
+    },
+    {
+      "action": "hold",
+      "reason": "max_positions"
+    }
+  ],
+  "strategyDd": [
+    {
+      "pass": true,
+      "maxDrawdownPct": 20,
+      "capPct": 30
+    },
+    {
+      "pass": false,
+      "maxDrawdownPct": 35,
+      "capPct": 30
+    },
+    {
+      "pass": false,
+      "maxDrawdownPct": null,
+      "capPct": 30
+    }
+  ],
+  "breaker": [
+    {
+      "peakSol": 0.076,
+      "equitySol": 0.076,
+      "ddPct": 0,
+      "level": "ok",
+      "halted": false
+    },
+    {
+      "peakSol": 0.1,
+      "equitySol": 0.09,
+      "ddPct": 10,
+      "level": "ok",
+      "halted": false
+    },
+    {
+      "peakSol": 0.1,
+      "equitySol": 0.08,
+      "ddPct": 20,
+      "level": "warn",
+      "halted": false
+    },
+    {
+      "peakSol": 0.1,
+      "equitySol": 0.065,
+      "ddPct": 35,
+      "level": "halt",
+      "halted": true
+    },
+    {
+      "peakSol": 0.1,
+      "equitySol": 0.2,
+      "ddPct": 100,
+      "level": "halt",
+      "halted": true,
+      "corrupt": true,
+      "haltReason": "breaker_state_corrupt"
+    }
+  ],
+  "volSize": [
+    0.025,
+    0.05,
+    0,
+    0.05
+  ],
+  "realizedVol": 34.739,
+  "sessionGuard": [
+    {
+      "halted": true,
+      "reason": "consecutive_losses_3"
+    },
+    {
+      "halted": true,
+      "reason": "daily_loss_26.3pct"
+    },
+    {
+      "halted": false,
+      "reason": null,
+      "dailyLossPctUsed": 6.579
+    },
+    {
+      "halted": true,
+      "reason": "x"
+    }
+  ],
+  "quoteFresh": [
+    {
+      "fresh": true,
+      "ageMs": 3000
+    },
+    {
+      "fresh": false,
+      "ageMs": 6000
+    }
+  ],
+  "quoteDrift": [
+    1,
+    null,
+    10
+  ],
+  "priorityFee": [
+    200,
+    10000,
+    0
+  ],
+  "medianFee": [
+    20,
+    16,
+    0
+  ],
+  "txFee": [
+    {
+      "cuLimit": 200000,
+      "cuPriceMicroLamports": 1000000,
+      "feeLamports": 200000
+    },
+    {
+      "cuLimit": 200000,
+      "cuPriceMicroLamports": 1000000,
+      "feeLamports": 200000,
+      "capLamports": 10000,
+      "ok": false
+    },
+    {
+      "cuLimit": 200000,
+      "cuPriceMicroLamports": 1000000,
+      "feeLamports": 200000,
+      "capLamports": 100,
+      "ok": false
+    }
+  ],
+  "normalize": [
+    {
+      "engine": "v2",
+      "inAmount": "50000000",
+      "outAmount": "2880000",
+      "otherAmountThreshold": "2865600",
+      "priceImpactPct": 0.001,
+      "contextSlot": 123,
+      "requestId": "r1",
+      "transaction": "txb64",
+      "lastValidBlockHeight": 999,
+      "router": "jupiterz",
+      "feeBps": 5,
+      "raw": {
+        "inAmount": 50000000,
+        "outAmount": "2880000",
+        "otherAmountThreshold": "2865600",
+        "priceImpactPct": "0.001",
+        "contextSlot": 123,
+        "requestId": "r1",
+        "transaction": "txb64",
+        "lastValidBlockHeight": "999",
+        "router": "jupiterz",
+        "feeBps": "5"
+      }
+    },
+    null,
+    {
+      "engine": "v1",
+      "inAmount": null,
+      "outAmount": null,
+      "otherAmountThreshold": null,
+      "priceImpactPct": null,
+      "contextSlot": null,
+      "requestId": null,
+      "transaction": "sw",
+      "lastValidBlockHeight": null,
+      "router": null,
+      "feeBps": null,
+      "raw": {
+        "swapTransaction": "sw"
+      }
+    }
+  ],
+  "rpcCandidates": [
+    [
+      "https://api.devnet.solana.com"
+    ],
+    [
+      "https://a",
+      "https://b",
+      "https://api.mainnet-beta.solana.com",
+      "https://solana-rpc.publicnode.com"
+    ]
+  ],
+  "redact": {
+    "event": "x",
+    "privateKey": "[REDACTED]",
+    "apiSecret": "[REDACTED]",
+    "amount": 1,
+    "seedPhrase": "[REDACTED]"
+  }
+}
